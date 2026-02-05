@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RTO | Smart Enforcement Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-glow"></div>
+
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <i class="fas fa-shield-halved"></i>
+                <span>RTO ADMIN</span>
+            </div>
+            <nav id="sidebar-nav">
+                <div class="nav-item active" data-target="dashboard-view">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </div>
+                <div class="nav-item" data-target="all-chalans-view">
+                    <i class="fas fa-file-invoice"></i> All Chalans
+                </div>
+                <div class="nav-item" data-target="live-feed-view">
+                    <i class="fas fa-video"></i> Live Feed
+                </div>
+                <div class="nav-item" data-target="settings-view">
+                    <i class="fas fa-gear"></i> Settings
+                </div>
+            </nav>
+        </aside>
+
+        <main class="content">
+            
+            <section id="dashboard-view" class="view-section">
+                <header class="top-bar">
+                    <div class="welcome">
+                        <h1>Traffic Control Center</h1>
+                        <p id="live-clock">Live Monitoring Active</p>
+                    </div>
+                    <button id="scanBtn" class="primary-btn">
+                        <i class="fas fa-bolt"></i> GENERATE CHALAN
+                    </button>
+                </header>
+
+                <section class="analytics-grid">
+                    <div class="glass-card chart-box">
+                        <h3>Revenue Distribution</h3>
+                        <div class="canvas-wrapper">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="stats-box">
+                        <div class="glass-card stat">
+                            <div class="stat-icon icon-cyan"><i class="fas fa-wallet"></i></div>
+                            <div>
+                                <small>Total Revenue</small>
+                                <h2 id="totalAmount">₹ 0</h2>
+                            </div>
+                        </div>
+                        <div class="glass-card stat">
+                            <div class="stat-icon icon-ruby"><i class="fas fa-receipt"></i></div>
+                            <div>
+                                <small>Pending Records</small>
+                                <h2 id="unpaidCount">0</h2>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="feed-section">
+                    <div class="feed-header">
+                        <h3>Recent Violations</h3>
+                        <span class="live-indicator">LIVE</span>
+                    </div>
+                    <div id="chalanFeed" class="chalan-grid"></div>
+                </section>
+            </section>
+
+            <section id="all-chalans-view" class="view-section" style="display: none;">
+                <div class="view-header">
+                    <h1>Violation Logs</h1>
+                    <p>Comprehensive list of all generated chalans</p>
+                </div>
+                <div id="fullLogTable" class="glass-card full-log-container">
+                    </div>
+            </section>
+
+            <section id="live-feed-view" class="view-section" style="display: none;">
+                <div class="glass-card" style="height: 400px; display: flex; align-items: center; justify-content: center;">
+                    <h2><i class="fas fa-camera"></i> Live Camera Feed Connecting...</h2>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

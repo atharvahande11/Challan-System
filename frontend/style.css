@@ -1,0 +1,158 @@
+:root {
+    --primary: #00f2ff;
+    --ruby: #ff0055;
+    --bg-dark: #05070a;
+    --sidebar-bg: #020617;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.1);
+    --text-main: #f8fafc;
+}
+
+body {
+    margin: 0;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow: hidden;
+}
+
+.bg-glow {
+    position: fixed; top: 0; right: 0; width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0, 242, 255, 0.05) 0%, transparent 70%);
+    z-index: -1;
+}
+
+.app-container { display: flex; height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+    width: 260px; background: var(--sidebar-bg);
+    padding: 2.5rem 1.5rem; border-right: 1px solid var(--border);
+}
+
+.brand {
+    font-size: 1.5rem; font-weight: 800; color: var(--primary);
+    margin-bottom: 3rem; display: flex; align-items: center; gap: 10px;
+}
+
+.nav-item {
+    padding: 14px 18px; border-radius: 12px; cursor: pointer;
+    transition: 0.3s; display: flex; align-items: center; gap: 15px; color: #64748b;
+}
+
+.nav-item.active { background: rgba(0, 242, 255, 0.1); color: var(--primary); box-shadow: 0 0 20px rgba(0, 242, 255, 0.05); }
+
+/* Main Content */
+.content { flex: 1; padding: 2rem 3rem; overflow-y: auto; }
+
+.primary-btn {
+    background: linear-gradient(135deg, var(--primary), #0072ff);
+    border: none; padding: 12px 28px; border-radius: 12px;
+    font-weight: 800; cursor: pointer; transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(0, 242, 255, 0.3);
+}
+
+.primary-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(0, 242, 255, 0.5); }
+
+/* Glassmorphism Cards */
+.glass-card {
+    background: var(--card-bg); backdrop-filter: blur(15px);
+    border: 1px solid var(--border); border-radius: 24px; padding: 1.8rem;
+}
+
+.analytics-grid { display: grid; grid-template-columns: 1.8fr 1fr; gap: 2rem; margin-bottom: 3rem; }
+
+.stat { display: flex; align-items: center; gap: 20px; margin-bottom: 1rem; }
+.stat-icon {
+    width: 55px; height: 55px; border-radius: 15px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+}
+.icon-cyan { background: rgba(0, 242, 255, 0.1); color: var(--primary); }
+.icon-ruby { background: rgba(255, 0, 85, 0.1); color: var(--ruby); }
+
+/* Chalan Card Design */
+.chalan-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+
+.chalan-card {
+    border-left: 4px solid var(--ruby);
+    animation: slideIn 0.5s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.plate-number {
+    background: #facc15; color: #000; padding: 6px 14px;
+    border-radius: 5px; font-weight: 900; font-family: 'Courier New', monospace;
+    font-size: 1.3rem; display: inline-block; margin: 15px 0;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.live-indicator {
+    background: rgba(16, 185, 129, 0.1); color: #10b981;
+    padding: 4px 10px; border-radius: 6px; font-size: 0.7rem; font-weight: bold;
+}
+
+
+/* Table & List View Styling */
+.view-section {
+    animation: fadeIn 0.4s ease-out;
+}
+
+.full-log-container {
+    padding: 0;
+    overflow-x: auto;
+    margin-top: 1.5rem;
+}
+
+.chalan-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.chalan-table th {
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+.chalan-table td {
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9rem;
+}
+
+.chalan-table tr { transition: background 0.2s; }
+.chalan-table tr:hover { background: rgba(255, 255, 255, 0.02); }
+
+.plate-mini {
+    background: #facc15;
+    color: #000;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-family: monospace;
+    font-weight: 900;
+}
+
+.status-tag {
+    background: rgba(255, 0, 85, 0.1);
+    color: var(--ruby);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: bold;
+}
+
+/* Sidebar Update for Clicks */
+.nav-item { cursor: pointer; user-select: none; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
